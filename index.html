@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoChain Enhanced - Complete Blockchain</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+        color: #333;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+        color: white;
+        margin-bottom: 30px;
+      }
+
+      .header h1 {
+        font-size: 3em;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .header p {
+        font-size: 1.2em;
+        opacity: 0.9;
+      }
+
+      .feature-badges {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+      }
+
+      .badge {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        backdrop-filter: blur(10px);
+      }
+
+      .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .stat-card h3 {
+        color: #667eea;
+        font-size: 0.9em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .stat-card .value {
+        font-size: 2em;
+        font-weight: bold;
+        color: #333;
+      }
+
+      .stat-card .subtitle {
+        font-size: 0.8em;
+        color: #666;
+        margin-top: 5px;
+      }
+
+      .controls {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        margin-bottom: 30px;
+      }
+
+      .controls h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .tab-container {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #e0e0e0;
+      }
+
+      .tab {
+        padding: 10px 20px;
+        cursor: pointer;
+        border: none;
+        background: none;
+        font-size: 1em;
+        color: #666;
+        transition: all 0.3s;
+      }
+
+      .tab.active {
+        color: #667eea;
+        border-bottom: 3px solid #667eea;
+        font-weight: bold;
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .form-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      input,
+      select {
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1em;
+        transition: border 0.3s;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      button {
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        font-weight: bold;
+      }
+
+      button:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .blockchain-container {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        margin-bottom: 30px;
+      }
+
+      .blockchain-container h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+      }
+
+      .block {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-left: 5px solid #667eea;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .block:hover {
+        transform: translateX(5px);
+      }
+
+      .block-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .block-index {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: #667eea;
+      }
+
+      .block-badge {
+        padding: 5px 15px;
+        background: #667eea;
+        color: white;
+        border-radius: 20px;
+        font-size: 0.9em;
+      }
+
+      .merkle-badge {
+        background: #28a745;
+      }
+
+      .pos-badge {
+        background: #ffc107;
+        color: #333;
+      }
+
+      .block-details {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      }
+
+      .block-details p {
+        margin: 8px 0;
+        word-break: break-all;
+        line-height: 1.6;
+      }
+
+      .block-details strong {
+        color: #667eea;
+        display: inline-block;
+        min-width: 140px;
+      }
+
+      .transaction {
+        background: #f8f9fa;
+        padding: 10px 15px;
+        margin: 5px 0;
+        border-radius: 5px;
+        border-left: 3px solid #28a745;
+      }
+
+      .transaction-coinbase {
+        border-left-color: #ffc107;
+        background: #fff9e6;
+      }
+
+      .transaction-signed {
+        border-left-color: #17a2b8;
+      }
+
+      .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 25px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        display: none;
+        z-index: 1000;
+        animation: slideIn 0.3s;
+        max-width: 400px;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(400px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .notification.success {
+        border-left: 5px solid #28a745;
+      }
+
+      .notification.error {
+        border-left: 5px solid #dc3545;
+      }
+
+      .notification.warning {
+        border-left: 5px solid #ffc107;
+      }
+
+      .loading {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .consensus-switch {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 15px;
+        background: #f0f0f0;
+        border-radius: 8px;
+        margin-bottom: 15px;
+      }
+
+      .consensus-switch label {
+        font-weight: bold;
+        color: #667eea;
+      }
+
+      .stake-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        background: #e8f4f8;
+        margin: 5px 0;
+        border-radius: 5px;
+        border-left: 3px solid #17a2b8;
+      }
+
+      .info-box {
+        background: #e7f3ff;
+        border-left: 4px solid #2196f3;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 5px;
+      }
+
+      .info-box h4 {
+        color: #1976d2;
+        margin-bottom: 8px;
+      }
+
+      .info-box ul {
+        margin-left: 20px;
+        color: #555;
+      }
+
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 2em;
+        }
+
+        .form-group {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🔗 GoChain Enhanced</h1>
+        <p>Complete Blockchain with Advanced Features</p>
+        <div class="feature-badges">
+          <div class="badge">🔐 Digital Signatures</div>
+          <div class="badge">🌳 Merkle Trees</div>
+          <div class="badge">⚡ PoW/PoS</div>
+          <div class="badge">🛡️ Double-Spend Protection</div>
+          <div class="badge">💰 Transaction Fees</div>
+        </div>
+      </div>
+
+      <div class="dashboard" id="dashboard">
+        <div class="stat-card">
+          <h3>Total Blocks</h3>
+          <div class="value" id="totalBlocks">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Total Transactions</h3>
+          <div class="value" id="totalTx">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Pending Transactions</h3>
+          <div class="value" id="pendingTx">0</div>
+          <div class="subtitle">Max: <span id="blockLimit">100</span></div>
+        </div>
+        <div class="stat-card">
+          <h3>Consensus Mode</h3>
+          <div class="value" id="consensusMode">PoW</div>
+        </div>
+        <div class="stat-card">
+          <h3>Block Reward</h3>
+          <div class="value" id="blockReward">50</div>
+          <div class="subtitle">BTC</div>
+        </div>
+        <div class="stat-card">
+          <h3>Total Fees Collected</h3>
+          <div class="value" id="totalFees">0</div>
+          <div class="subtitle">BTC</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="consensus-switch">
+          <label>⚙️ Consensus Mode:</label>
+          <button onclick="switchConsensus('pow')" id="powBtn">
+            Proof of Work
+          </button>
+          <button onclick="switchConsensus('pos')" id="posBtn">
+            Proof of Stake
+          </button>
+        </div>
+
+        <div class="tab-container">
+          <button class="tab active" onclick="switchTab('transaction')">
+            💸 Transaction
+          </button>
+          <button class="tab" onclick="switchTab('mining')">⛏️ Mining</button>
+          <button class="tab" onclick="switchTab('staking')">🔒 Staking</button>
+        </div>
+
+        <div id="transactionTab" class="tab-content active">
+          <h2>💸 Create Transaction</h2>
+          <div class="info-box">
+            <h4>Transaction Features:</h4>
+            <ul>
+              <li>Minimum fee: 0.01 BTC</li>
+              <li>Digital signatures for security</li>
+              <li>Double-spend protection</li>
+              <li>Real-time balance verification</li>
+            </ul>
+          </div>
+          <div class="form-group">
+            <input
+              type="text"
+              id="fromAddress"
+              placeholder="From Address (e.g., Alice)"
+            />
+            <input
+              type="text"
+              id="toAddress"
+              placeholder="To Address (e.g., Bob)"
+            />
+            <input
+              type="number"
+              id="amount"
+              placeholder="Amount"
+              step="0.01"
+              min="0"
+            />
+            <input
+              type="number"
+              id="fee"
+              placeholder="Fee (min 0.01)"
+              step="0.01"
+              min="0.01"
+              value="0.01"
+            />
+          </div>
+          <button onclick="addTransaction()">Add Transaction</button>
+        </div>
+
+        <div id="miningTab" class="tab-content">
+          <h2>⛏️ Mine Block</h2>
+          <div class="info-box">
+            <h4>Mining Rewards:</h4>
+            <ul>
+              <li>Block reward: 50 BTC</li>
+              <li>Plus all transaction fees</li>
+              <li>Merkle tree validation</li>
+            </ul>
+          </div>
+          <div class="form-group">
+            <input
+              type="text"
+              id="minerName"
+              placeholder="Miner Name (PoW only)"
+            />
+          </div>
+          <button onclick="mineBlock()">⛏️ Mine Block</button>
+          <button
+            onclick="loadBlockchain()"
+            style="
+              background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            "
+          >
+            🔄 Refresh
+          </button>
+        </div>
+
+        <div id="stakingTab" class="tab-content">
+          <h2>🔒 Add Stake (PoS)</h2>
+          <div class="info-box">
+            <h4>Proof of Stake:</h4>
+            <ul>
+              <li>Lock tokens to become validator</li>
+              <li>Higher stake = higher chance to validate</li>
+              <li>Energy efficient consensus</li>
+            </ul>
+          </div>
+          <div class="form-group">
+            <input type="text" id="stakeAddress" placeholder="Your Address" />
+            <input
+              type="number"
+              id="stakeAmount"
+              placeholder="Stake Amount"
+              step="1"
+              min="1"
+            />
+          </div>
+          <button onclick="addStake()">Add Stake</button>
+        </div>
+      </div>
+
+      <div class="blockchain-container">
+        <h2>💰 Wallet Balances</h2>
+        <div id="balances"></div>
+      </div>
+
+      <div
+        class="blockchain-container"
+        id="stakesContainer"
+        style="display: none"
+      >
+        <h2>🔒 Current Stakes</h2>
+        <div id="stakes"></div>
+      </div>
+
+      <div
+        class="blockchain-container"
+        id="pendingContainer"
+        style="display: none"
+      >
+        <h2>⏳ Pending Transactions</h2>
+        <div id="pendingTransactions"></div>
+      </div>
+
+      <div class="blockchain-container">
+        <h2>📦 Blockchain Details</h2>
+        <div id="blockchain"></div>
+      </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+      const API_URL = "http://localhost:8080";
+      let currentConsensus = "pow";
+
+      function showNotification(message, type = "success") {
+        const notif = document.getElementById("notification");
+        notif.textContent = message;
+        notif.className = `notification ${type}`;
+        notif.style.display = "block";
+
+        setTimeout(() => {
+          notif.style.display = "none";
+        }, 4000);
+      }
+
+      function switchTab(tabName) {
+        document
+          .querySelectorAll(".tab")
+          .forEach((tab) => tab.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((content) => content.classList.remove("active"));
+
+        event.target.classList.add("active");
+        document.getElementById(tabName + "Tab").classList.add("active");
+      }
+
+      async function switchConsensus(mode) {
+        try {
+          const response = await fetch(`${API_URL}/consensus?mode=${mode}`);
+          if (response.ok) {
+            currentConsensus = mode;
+            showNotification(
+              `Switched to ${mode.toUpperCase()} consensus`,
+              "success"
+            );
+            await loadBlockchain();
+          }
+        } catch (error) {
+          showNotification("Failed to switch consensus!", "error");
+        }
+      }
+
+      async function loadBlockchain() {
+        try {
+          const response = await fetch(`${API_URL}/blockchain`);
+          const blockchain = await response.json();
+
+          displayBlockchain(blockchain);
+          await updateStats();
+          await loadBalances();
+          await loadPending();
+          await loadStakes();
+        } catch (error) {
+          showNotification(
+            "Failed to load blockchain. Make sure server is running!",
+            "error"
+          );
+        }
+      }
+
+      function displayBlockchain(blockchain) {
+        const container = document.getElementById("blockchain");
+        container.innerHTML = "";
+
+        blockchain.reverse().forEach((block) => {
+          const blockDiv = document.createElement("div");
+          blockDiv.className = "block";
+
+          const txList = block.transactions
+            .map((tx) => {
+              let txClass = "transaction";
+              if (tx.from === "Coinbase") txClass += " transaction-coinbase";
+              else if (tx.signature) txClass += " transaction-signed";
+
+              return `<div class="${txClass}">
+                        ${tx.from} → ${tx.to}: <strong>${tx.amount.toFixed(
+                2
+              )} BTC</strong>
+                        ${tx.fee > 0 ? ` (Fee: ${tx.fee.toFixed(2)} BTC)` : ""}
+                        ${tx.signature ? " 🔐" : ""}
+                    </div>`;
+            })
+            .join("");
+
+          blockDiv.innerHTML = `
+                    <div class="block-header">
+                        <div class="block-index">Block #${block.index}</div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <div class="block-badge">Difficulty: ${
+                              block.difficulty
+                            }</div>
+                            <div class="block-badge merkle-badge">🌳 Merkle</div>
+                            ${
+                              block.miner
+                                ? `<div class="block-badge pos-badge">👤 ${block.miner}</div>`
+                                : ""
+                            }
+                        </div>
+                    </div>
+                    <div class="block-details">
+                        <p><strong>Hash:</strong> ${block.hash}</p>
+                        <p><strong>Previous Hash:</strong> ${
+                          block.previous_hash
+                        }</p>
+                        <p><strong>Merkle Root:</strong> ${
+                          block.merkle_root
+                        }</p>
+                        <p><strong>Nonce:</strong> ${block.nonce}</p>
+                        ${
+                          block.miner
+                            ? `<p><strong>Miner/Validator:</strong> ${block.miner}</p>`
+                            : ""
+                        }
+                        ${
+                          block.reward
+                            ? `<p><strong>Block Reward:</strong> ${block.reward.toFixed(
+                                2
+                              )} BTC</p>`
+                            : ""
+                        }
+                        <p><strong>Timestamp:</strong> ${new Date(
+                          block.timestamp
+                        ).toLocaleString()}</p>
+                        <p><strong>Transactions (${
+                          block.transactions.length
+                        }):</strong></p>
+                        ${txList}
+                    </div>
+                `;
+
+          container.appendChild(blockDiv);
+        });
+      }
+
+      async function updateStats() {
+        try {
+          const response = await fetch(`${API_URL}/stats`);
+          const stats = await response.json();
+
+          document.getElementById("totalBlocks").textContent =
+            stats.total_blocks;
+          document.getElementById("totalTx").textContent =
+            stats.total_transactions;
+          document.getElementById("pendingTx").textContent =
+            stats.pending_transactions;
+          document.getElementById("consensusMode").textContent =
+            stats.consensus_mode.toUpperCase();
+          document.getElementById("blockReward").textContent =
+            stats.block_reward.toFixed(0);
+          document.getElementById("blockLimit").textContent =
+            stats.block_size_limit;
+          document.getElementById("totalFees").textContent =
+            stats.total_fees_collected.toFixed(2);
+
+          currentConsensus = stats.consensus_mode;
+        } catch (error) {
+          console.error("Failed to load stats:", error);
+        }
+      }
+
+      async function loadBalances() {
+        try {
+          const response = await fetch(`${API_URL}/balances`);
+          const balances = await response.json();
+
+          const container = document.getElementById("balances");
+          container.innerHTML = "";
+
+          const sortedBalances = Object.entries(balances)
+            .filter(([_, balance]) => balance !== 0)
+            .sort((a, b) => b[1] - a[1]);
+
+          if (sortedBalances.length === 0) {
+            container.innerHTML =
+              '<p style="color: #999;">No balances yet.</p>';
+            return;
+          }
+
+          sortedBalances.forEach(([address, balance]) => {
+            const balanceDiv = document.createElement("div");
+            balanceDiv.className = "transaction";
+            balanceDiv.innerHTML = `
+                        <strong>${address}:</strong> ${balance.toFixed(2)} BTC
+                    `;
+            container.appendChild(balanceDiv);
+          });
+        } catch (error) {
+          console.error("Failed to load balances:", error);
+        }
+      }
+
+      async function loadPending() {
+        try {
+          const response = await fetch(`${API_URL}/pending`);
+          const pending = await response.json();
+
+          const container = document.getElementById("pendingTransactions");
+          const pendingContainer = document.getElementById("pendingContainer");
+
+          if (pending.length === 0) {
+            pendingContainer.style.display = "none";
+            return;
+          }
+
+          pendingContainer.style.display = "block";
+          container.innerHTML = "";
+
+          pending.forEach((tx) => {
+            const txDiv = document.createElement("div");
+            txDiv.className = "transaction";
+            txDiv.innerHTML = `${tx.from} → ${
+              tx.to
+            }: <strong>${tx.amount.toFixed(
+              2
+            )} BTC</strong> (Fee: ${tx.fee.toFixed(2)} BTC) ${
+              tx.signature ? "🔐" : ""
+            }`;
+            container.appendChild(txDiv);
+          });
+        } catch (error) {
+          console.error("Failed to load pending:", error);
+        }
+      }
+
+      async function loadStakes() {
+        try {
+          const response = await fetch(`${API_URL}/stakes`);
+          const stakes = await response.json();
+
+          const container = document.getElementById("stakes");
+          const stakesContainer = document.getElementById("stakesContainer");
+
+          if (Object.keys(stakes).length === 0) {
+            stakesContainer.style.display = "none";
+            return;
+          }
+
+          stakesContainer.style.display = "block";
+          container.innerHTML = "";
+
+          const sortedStakes = Object.entries(stakes).sort(
+            (a, b) => b[1] - a[1]
+          );
+
+          sortedStakes.forEach(([address, amount]) => {
+            const stakeDiv = document.createElement("div");
+            stakeDiv.className = "stake-item";
+            stakeDiv.innerHTML = `
+                        <strong>${address}</strong>
+                        <span>${amount.toFixed(2)} BTC staked</span>
+                    `;
+            container.appendChild(stakeDiv);
+          });
+        } catch (error) {
+          console.error("Failed to load stakes:", error);
+        }
+      }
+
+      async function addTransaction() {
+        const from = document.getElementById("fromAddress").value.trim();
+        const to = document.getElementById("toAddress").value.trim();
+        const amount = parseFloat(document.getElementById("amount").value);
+        const fee = parseFloat(document.getElementById("fee").value);
+
+        if (!from || !to || !amount || amount <= 0) {
+          showNotification("Please fill all fields correctly!", "error");
+          return;
+        }
+
+        if (fee < 0.01) {
+          showNotification("Minimum fee is 0.01 BTC!", "error");
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API_URL}/transaction`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ from, to, amount, fee }),
+          });
+
+          if (response.ok) {
+            showNotification(
+              `✅ Transaction added: ${from} → ${to}: ${amount} BTC (Fee: ${fee} BTC)`
+            );
+            document.getElementById("fromAddress").value = "";
+            document.getElementById("toAddress").value = "";
+            document.getElementById("amount").value = "";
+            document.getElementById("fee").value = "0.01";
+            await loadPending();
+            await updateStats();
+          } else {
+            const error = await response.text();
+            showNotification(error, "error");
+          }
+        } catch (error) {
+          showNotification("Failed to add transaction!", "error");
+        }
+      }
+
+      async function mineBlock() {
+        const button = event.target;
+        const originalText = button.innerHTML;
+        button.innerHTML = '<span class="loading"></span> Mining...';
+        button.disabled = true;
+
+        try {
+          let url = `${API_URL}/mine`;
+          if (currentConsensus === "pow") {
+            const miner =
+              document.getElementById("minerName").value.trim() ||
+              "DefaultMiner";
+            url += `?miner=${miner}`;
+          }
+
+          const response = await fetch(url, { method: "POST" });
+
+          if (response.ok) {
+            const data = await response.json();
+            showNotification(
+              `✅ Block #${
+                data.block.index
+              } created! Reward: ${data.block.reward.toFixed(2)} BTC`
+            );
+            await loadBlockchain();
+          } else {
+            const error = await response.text();
+            showNotification(error, "error");
+          }
+        } catch (error) {
+          showNotification("Failed to mine block!", "error");
+        } finally {
+          button.innerHTML = originalText;
+          button.disabled = false;
+        }
+      }
+
+      async function addStake() {
+        const address = document.getElementById("stakeAddress").value.trim();
+        const amount = parseFloat(document.getElementById("stakeAmount").value);
+
+        if (!address || !amount || amount <= 0) {
+          showNotification("Please fill all fields correctly!", "error");
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API_URL}/stake`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ address, amount }),
+          });
+
+          if (response.ok) {
+            showNotification(`✅ Staked ${amount} BTC for ${address}`);
+            document.getElementById("stakeAddress").value = "";
+            document.getElementById("stakeAmount").value = "";
+            await loadStakes();
+          } else {
+            const error = await response.text();
+            showNotification(error, "error");
+          }
+        } catch (error) {
+          showNotification("Failed to add stake!", "error");
+        }
+      }
+
+      // Auto-refresh every 5 seconds
+      setInterval(loadBlockchain, 5000);
+
+      // Initial load
+      loadBlockchain();
+    </script>
+  </body>
+</html>
